@@ -37,6 +37,10 @@ blob_fixups: blob_fixups_user_type = {
             b'BluetoothAudioSession14GetAudioConfV3Ev',
         )
         .replace_needed('android.hardware.bluetooth.audio-V3-ndk.so', 'android.hardware.bluetooth.audio-V6-ndk.so'),
+    'vendor/etc/init/bluetooth.rc': blob_fixup()
+        .regex_replace(r'\n+    insmod /vendor/lib/modules/btusb\.ko\n+', '\n'),
+    'vendor/etc/init/dvb.rc': blob_fixup()
+        .regex_replace(r'on post-fs-data\n(    insmod .*\n)+\n', ''),
     'vendor/lib/libamlaudiohal@7.0.so': blob_fixup()
         .replace_needed('android.media.audio.common.types-V2-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
     (
