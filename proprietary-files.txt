@@ -127,7 +127,7 @@ vendor/etc/seccomp_policy/mediacodec.policy
 vendor/etc/seccomp_policy/mediaextractor.policy
 vendor/etc/seccomp_policy/mediaswcodec.policy
 vendor/etc/vintf/manifest/android.hardware.media.c2@1.2-service.xml
-vendor/lib/lib_avc_vpcodec.so
+vendor/lib/lib_avc_vpcodec.so # from ne-common
 vendor/lib/libamffmpeg.vendor.so
 vendor/lib/libamffmpegcodec.so
 vendor/lib/libcodec2_aml_audio_decoder.so
