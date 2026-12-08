@@ -17,10 +17,15 @@
 <MediaCodecs>
         <!-- amlogic encoder-->
         <Include href="media_codecs_amlogic_performance_encoder.xml"/>
-        <!-- dolby vision decoder-->
-        <Include href="media_codecs_amlogic_performance_dolby_vision.xml"/>
+        <!-- Dolby Vision performance data is dropped together with the DV decoder include:
+             media_codecs_amlogic_performance_dolby_vision.xml does not exist in this tree or in
+             the image, and there is no DV runtime on this platform. Ignored (not fatal) by the
+             parser, but removed so the file set matches the declarations. -->
         <!-- amlogic decoder-->
         <Include href="media_codecs_amlogic_performance_video.xml"/>
-        <!-- google decoder-->
-        <Include href="media_codecs_google_performance_video.xml"/>
+        <!-- Google (software) decoder performance: media_codecs_google_performance_video.xml does
+             not exist in AOSP (the family only ships media_codecs_google_video.xml) and is absent
+             from /vendor/etc and /system/etc on this image, so this include never resolved either.
+             Without it the framework software components simply keep their default performance
+             points, which is what already happens today. -->
 </MediaCodecs>

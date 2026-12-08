@@ -76,8 +76,15 @@ Only the three quirks included above are recognized at this point:
 -->
 
 <MediaCodecs>
-    <!-- dolby vision -->
-    <Include href="media_codecs_amlogic_dolby_vision.xml"/>
+    <!-- Dolby Vision: intentionally NOT included.
+         media_codecs_amlogic_dolby_vision.xml does not exist in this tree, in ne-common or in
+         the stock Android 9 vendor image, and this platform has no Dolby Vision support:
+         ro.vendor.platform.support.dolbyvision=false, vendor.media.support.dolbyvision=false,
+         no libdovi*/libdolby* in /vendor, HDMI Rx reports "The Rx don't support DolbyVision".
+         A dangling <Include> does not break parsing (MediaCodecsXmlParser::combineStatus()
+         swallows NAME_NOT_FOUND and keeps the file parsing), it only logs
+         "unable to open media codecs configuration xml file", but pointing at a file that
+         never shipped in this family is misleading - drop it instead of keeping the phantom. -->
     <Include href="media_codecs_amlogic_video.xml"/>
     <Include href="media_codecs_amlogic_video_ext.xml"/>
     <Settings>
